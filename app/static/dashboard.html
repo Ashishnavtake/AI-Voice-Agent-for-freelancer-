@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Voice Onboarding Dashboard</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="https://unpkg.com/@twilio/voice-sdk@2.15.0/dist/twilio.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI Voice Onboarding Agent</p>
+        <h1>Live Calling Dashboard</h1>
+        <p class="subtitle">Trigger outbound calls, watch transcripts update, and qualify leads in one place.</p>
+      </div>
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <div>
+          <p class="status-label">Dashboard Status</p>
+          <p id="healthStatus">Connecting...</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>New Lead Call</h2>
+          <p>Start a call from the dashboard.</p>
+        </div>
+
+        <form id="leadForm" class="lead-form">
+          <label>
+            <span>Lead Name</span>
+            <input id="leadName" name="name" placeholder="Rahul Sharma" required>
+          </label>
+          <label>
+            <span>Phone Number</span>
+            <input id="leadPhone" name="phone_number" placeholder="+9198XXXXXXXX" required>
+          </label>
+          <label>
+            <span>Service</span>
+            <input id="leadService" name="service" placeholder="Website development" required>
+          </label>
+          <label>
+            <span>Company</span>
+            <input id="leadCompany" name="company" placeholder="PixelNest">
+          </label>
+          <button id="submitButton" type="submit">Start Outbound Call</button>
+        </form>
+
+        <div id="callResult" class="call-result muted">No call triggered yet.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Live Sessions</h2>
+          <p>Recent and active call sessions.</p>
+        </div>
+        <div id="sessionList" class="session-list"></div>
+      </section>
+
+      <section class="panel transcript-panel">
+        <div class="panel-header">
+          <h2>Transcript & Qualification</h2>
+          <p id="selectedSessionLabel">Select a call to inspect the conversation.</p>
+        </div>
+
+        <div class="softphone-card">
+          <div class="softphone-copy">
+            <span class="meta-label">Browser Audio</span>
+            <p id="softphoneStatus" class="muted">Enable browser audio so your laptop mic and speakers can take the call.</p>
+          </div>
+          <div class="softphone-actions">
+            <button id="enableAudioButton" type="button">Enable Browser Audio</button>
+            <button id="hangupBrowserCallButton" type="button" disabled>Hang Up Browser Call</button>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-card">
+            <span class="meta-label">Status</span>
+            <strong id="callStatus">-</strong>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Interest</span>
+            <strong id="interestLevel">-</strong>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Budget</span>
+            <strong id="budgetValue">-</strong>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">Timeline</span>
+            <strong id="timelineValue">-</strong>
+          </div>
+        </div>
+
+        <div class="qualification-card">
+          <span class="meta-label">Requirement</span>
+          <p id="requirementValue">-</p>
+        </div>
+
+        <div class="takeover-card">
+          <div class="takeover-copy">
+            <span class="meta-label">Human Takeover</span>
+            <p id="takeoverStatus" class="muted">Select an active call to connect it to your laptop browser audio.</p>
+          </div>
+          <div class="takeover-actions">
+            <input id="transferNumber" placeholder="Fallback phone number (optional)">
+            <button id="takeoverButton" type="button">Take Over In Browser</button>
+            <button id="phoneTransferButton" type="button">Transfer To Phone</button>
+          </div>
+        </div>
+
+        <div id="transcriptList" class="transcript-list">
+          <div class="empty-state">No transcript loaded yet.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/dashboard.js"></script>
+</body>
+</html>
